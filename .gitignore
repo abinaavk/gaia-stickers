@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.venv/
+instance/
+__pycache__/
+*.pyc
+node_modules/
+.paperclip/
+artifacts/
+test-results/

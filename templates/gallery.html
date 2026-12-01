@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}My Stickers · Gaia Stickers{% endblock %}
+{% block header_action %}<a class="primary" href="/">New sticker +</a>{% endblock %}
+{% block body %}<main id="main" class="gallery-page"><span class="eyebrow">YOUR GROWING COLLECTION</span><h1>My stickers<span class="green">.</span></h1><p class="muted">Little things you made. All in one happy place.</p><div id="gallery" class="gallery-grid" aria-live="polite"><p>Loading your collection…</p></div></main><dialog id="rename-dialog"><h2>A new name</h2><label>Project name<input id="rename-value" maxlength="100"></label><div class="button-row"><button id="rename-cancel" class="secondary">Cancel</button><button id="rename-save" class="primary">Save name</button></div></dialog>{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/gallery.js"></script>{% endblock %}

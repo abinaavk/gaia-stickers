@@ -1,0 +1,22 @@
+[Unit]
+Description=Gaia Stickers web app
+After=network.target
+
+[Service]
+Type=simple
+User=gaia
+Group=gaia
+WorkingDirectory=/opt/gaia-stickers
+EnvironmentFile=/opt/gaia-stickers/.env
+ExecStart=/opt/gaia-stickers/.venv/bin/gunicorn -c deploy/gunicorn.conf.py app:app
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/gaia-stickers/instance
+
+[Install]
+WantedBy=multi-user.target

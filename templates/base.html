@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#245b45"><meta name="description" content="Make a little something you. Free, private sticker making, right in your browser.">
+  <link rel="manifest" href="/manifest.json"><link rel="icon" href="/static/icons/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="preload" href="/static/vendor/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/vendor/dm-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <title>{% block title %}Gaia Stickers · Make something you{% endblock %}</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="gaia stickers home"><img src="/static/icons/logo.svg" width="35" height="35" alt=""><span>gaia <span class="brand-light">stickers</span><small>A LITTLE CREATIVITY. A LOT OF YOU.</small></span></a>
+    <nav aria-label="Main navigation"><a class="nav-editor" href="/">Studio</a><a href="/gallery">My stickers</a></nav>
+    <div class="top-actions"><button id="theme" class="icon-btn" aria-label="Change color theme" title="Change theme">◐</button><button id="install" class="quiet" hidden>Install app</button><a class="quiet" id="account" href="/auth/login">Log in <span aria-hidden="true">↗</span></a><button id="logout" class="quiet" hidden>Log out</button>{% block header_action %}{% endblock %}</div>
+  </header>
+  {% block body %}{% endblock %}
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/static/js/common.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Replace the tunnel UUID and credentials path after cloudflared tunnel create.
+tunnel: REPLACE_WITH_TUNNEL_UUID
+credentials-file: /etc/cloudflared/REPLACE_WITH_TUNNEL_UUID.json
+ingress:
+  - hostname: stickers.gaiasentinel.online
+    service: http://127.0.0.1:8080
+  - service: http_status:404
