@@ -18,10 +18,10 @@ cp .env.example .env
 python3 -c 'import secrets; print(secrets.token_hex(32))'
 # Put the generated value in SECRET_KEY in .env.
 flask --app app init-db
-flask --app app run
+flask --app app run --port 8000
 ```
 
-Open http://127.0.0.1:5000. A random development key is used if none is set; set a stable key to preserve sessions across restarts. Production refuses to start with a missing/short key. Python dependencies are pinned in `requirements.txt`. The committed `static/vendor/` assets are sufficient to run without Node or a CDN during editor startup.
+Open http://127.0.0.1:8000. The committed `.flaskenv` also makes port 8000 the default for `flask --app app run`; Gunicorn uses the same port through `deploy/gunicorn.conf.py`. A random development key is used if none is set; set a stable key to preserve sessions across restarts. Production refuses to start with a missing/short key. Python dependencies are pinned in `requirements.txt`. The committed `static/vendor/` assets are sufficient to run without Node or a CDN during editor startup.
 
 ## Create a sticker
 
@@ -52,7 +52,7 @@ The app's source is offered under AGPL-3.0-or-later to match this dependency. Se
 Email login works immediately. To enable Google:
 
 1. Create a Web application OAuth client in Google Cloud Console and configure its consent screen.
-2. Add `https://stickers.gaiasentinel.online/auth/google/callback` as an authorized redirect URI (for local development also add `http://127.0.0.1:5000/auth/google/callback`).
+2. Add `https://stickers.gaiasentinel.online/auth/google/callback` as an authorized redirect URI (for local development also add `http://127.0.0.1:8000/auth/google/callback`).
 3. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`, then restart.
 
 Authlib handles OIDC discovery, state, nonce and ID-token validation. Only verified Google emails are accepted. An existing email/password account is not automatically linked by email; sign in with its password. Live Google login needs your credentials and consent configuration and is not part of automated local tests. The app does not currently provide password reset/email verification; use Google accounts where recovery is essential.

@@ -9,7 +9,7 @@ files = []
 for p in root.iterdir():
     if p.is_file() and p.suffix in ('.py', '.txt', '.md', '.json'):
         files.append(p)
-for name in ('.env.example', '.gitignore', 'LICENSE', 'sw.js'):
+for name in ('.env.example', '.flaskenv', '.gitignore', 'LICENSE', 'sw.js'):
     p = root / name
     if p not in files:
         files.append(p)
