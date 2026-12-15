@@ -1,9 +1,10 @@
 import {put} from '/static/js/db.js';
 import {flush} from '/static/js/sync.js';
-const CACHE='gaia-shell-v1.0.0';
+// Renamed from the old 'gaia-shell-' prefix for Gaia Stickers; activate deletes both prefixes.
+const CACHE='gaia-stickers-shell-v1.0.1';
 const SHELL=['/','/gallery','/manifest.json','/static/css/style.css','/static/js/common.js','/static/js/db.js','/static/js/sync.js','/static/js/save.js','/static/js/editor.js','/static/js/export.js','/static/js/gallery.js','/static/vendor/fabric.mjs','/static/vendor/dm-sans.woff2','/static/vendor/dm-serif.woff2','/static/icons/logo.svg','/static/icons/icon-192.png','/static/icons/icon-512.png','/static/icons/maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));});
-self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('gaia-shell-')&&k!==CACHE)await caches.delete(k);await self.clients.claim();})());});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if((k.startsWith('gaia-shell-')||k.startsWith('gaia-stickers-shell-'))&&k!==CACHE)await caches.delete(k);await self.clients.claim();})());});
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   // Android installed PWA share target: do not send the shared files over the network.

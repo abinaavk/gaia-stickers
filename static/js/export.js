@@ -30,6 +30,6 @@ export async function exportFile(cv,w,h,type,name){
 export async function shareFile(cv,w,h,name){
   if(!cv.getObjects().length)throw Error('Create a sticker before sharing.');
   const blob=await blobOf(render(cv,w,h,1600)),file=new File([blob],nameOf(name)+'.png',{type:'image/png'});
-  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:name||'My Gaia sticker'});}catch(e){if(e.name!=='AbortError')throw e;}}
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:name||'Made with Gaia Stickers'});}catch(e){if(e.name!=='AbortError')throw e;}}
   else{download(blob,nameOf(name)+'.png');toast('Image downloaded. This browser does not support sharing files to apps.');}
 }
